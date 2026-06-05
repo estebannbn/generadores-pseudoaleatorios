@@ -1,3 +1,4 @@
+import random
 from gcl import generar_gcl
 from cuadrados_medios import generar_cuadrados_medios
 from pruebas import prueba_medias, prueba_varianza, prueba_uniformidad, prueba_corridas
@@ -68,17 +69,28 @@ def main():
     print(f"Generando {N} números con Generador de Cuadrados Medios...")
     numeros_cm = generar_cuadrados_medios(semilla=semilla_cm, n=N)
     
+    # --- Generador Nativo de Python (Mersenne Twister) ---
+    print(f"Generando {N} números con Generador Nativo de Python...")
+    numeros_nativo = [random.random() for _ in range(N)]
+    
     # Mostrar resultados
     mostrar_resultados_pruebas("Generador Congruencial Lineal", numeros_gcl)
     mostrar_resultados_pruebas("Generador de Cuadrados Medios", numeros_cm)
+    mostrar_resultados_pruebas("Generador Nativo de Python", numeros_nativo)
     
     # Generar imágenes
     print("Generando imágenes de ruido para comparación visual...")
     generar_imagen_ruido(numeros_gcl, 'gcl_ruido.png')
     generar_imagen_ruido(numeros_cm, 'cm_ruido.png')
+    generar_imagen_ruido(numeros_nativo, 'nativo_ruido.png')
     
-    # Mostrar la ventana emergente con ambas juntas
-    mostrar_comparacion_visual('gcl_ruido.png', 'cm_ruido.png')
+    # Mostrar la ventana emergente con todas juntas
+    imagenes_comparacion = [
+        ('gcl_ruido.png', 'GCL'),
+        ('cm_ruido.png', 'Cuadrados Medios'),
+        ('nativo_ruido.png', 'Nativo Python')
+    ]
+    mostrar_comparacion_visual(imagenes_comparacion)
 
 if __name__ == "__main__":
     main()

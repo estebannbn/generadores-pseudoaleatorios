@@ -4,8 +4,9 @@ Este proyecto implementa dos algoritmos clásicos para la generación de número
 
 ## Generadores Incluidos
 
-1. **Generador Congruencial Lineal (GCL)**: Un generador de alta eficiencia que utiliza la relación de recurrencia $X_{n+1} = (aX_n + c) \\pmod m$. Suele tener excelentes propiedades estadísticas si se eligen parámetros adecuados.
+1. **Generador Congruencial Lineal (GCL)**: Un generador de alta eficiencia que utiliza la relación de recurrencia $X_{n+1} = (aX_n + c) \pmod m$. Suele tener excelentes propiedades estadísticas si se eligen parámetros adecuados.
 2. **Generador de Cuadrados Medios**: Un algoritmo histórico propuesto por John von Neumann que toma el centro del cuadrado de la semilla anterior. Se incluye principalmente para propósitos pedagógicos, ya que tiende a degenerar en ciclos cortos rápidamente.
+3. **Generador Nativo de Python (Módulo `random`)**: Implementación basada en el algoritmo Mersenne Twister, incluida por defecto en el lenguaje. Se utiliza como generador de control (baseline) para comparar la calidad de los otros métodos implementados manualmente.
 
 ## Pruebas de Calidad Implementadas
 

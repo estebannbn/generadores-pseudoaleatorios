@@ -25,28 +25,29 @@ def generar_imagen_ruido(numeros, nombre_archivo):
     img.save(nombre_archivo)
     print(f"Imagen guardada: {nombre_archivo} ({lado}x{lado} píxeles)")
 
-def mostrar_comparacion_visual(img1_path, img2_path):
+def mostrar_comparacion_visual(imagenes_info):
     """
-    Abre las dos imágenes generadas, las concatena una al lado de la otra
+    imagenes_info: lista de tuplas (ruta_imagen, titulo)
+    Abre las imágenes generadas, las concatena una al lado de la otra
     y abre la imagen resultante en una ventana emergente.
     """
-    img1 = Image.open(img1_path)
-    img2 = Image.open(img2_path)
+    imgs = [Image.open(info[0]) for info in imagenes_info]
     
-    w, h = img1.size
+    w, h = imgs[0].size
+    n_imgs = len(imgs)
     
-    # Crear un lienzo en blanco el doble de ancho + margen, con algo de espacio arriba para el título
-    img_comparacion = Image.new('RGB', (w * 2 + 20, h + 40), color='white')
+    # Crear un lienzo en blanco ancho total + márgenes, con espacio arriba para el título
+    ancho_total = w * n_imgs + 20 * (n_imgs - 1)
+    img_comparacion = Image.new('RGB', (ancho_total, h + 40), color='white')
     
-    # Pegar las imágenes (convertidas a RGB para no tener problemas de paleta)
-    img_comparacion.paste(img1.convert('RGB'), (0, 40))
-    img_comparacion.paste(img2.convert('RGB'), (w + 20, 40))
-    
-    # Dibujar etiquetas básicas
     draw = ImageDraw.Draw(img_comparacion)
-    # PIL usa la fuente predeterminada del sistema, que es pequeña, pero sirve para etiquetar
-    draw.text((w // 2 - 15, 10), "GCL", fill='black')
-    draw.text((w + 20 + w // 2 - 50, 10), "Cuadrados Medios", fill='black')
+    
+    for i, (img, info) in enumerate(zip(imgs, imagenes_info)):
+        x_offset = i * (w + 20)
+        img_comparacion.paste(img.convert('RGB'), (x_offset, 40))
+        titulo = info[1]
+        # Dibujar etiquetas básicas
+        draw.text((x_offset + w // 2 - len(titulo)*3, 10), titulo, fill='black')
     
     print("Abriendo ventana emergente con la comparación visual...")
     img_comparacion.show(title="Comparación Visual")
